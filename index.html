@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>zhili机</title>
+<link rel="stylesheet" href="style-main.css">
+</head>
+<body>
+<div class="os">
+  <div id="wpImgLayer"></div>
+  <button type="button" class="w-add-pill" id="wAddPill">+ 添加组件</button>
+  <button type="button" class="w-edit-pill" id="wDonePill">完成</button>
+  <div class="status" id="iosStatusBar">
+    <div class="status-side" id="statusLeft"><span id="t"></span></div>
+    <button type="button" class="dynamic-island" id="dynamicIsland" aria-label="灵动岛">
+      <div class="di-compact"><span class="di-dot"></span><span style="font-size:11px;font-weight:500;letter-spacing:.2px">zhili</span><span class="di-lens"></span></div>
+      <div class="di-expanded">
+        <div style="display:flex;align-items:center;gap:8px"><span class="di-dot"></span><div><div style="font-weight:600;line-height:1.2">zhili机</div><div style="font-size:10px;color:rgba(255,255,255,.6)">运行中 · 轻触收起</div></div></div>
+        <span style="font-size:11px;color:rgba(255,255,255,.82)" id="diRightTxt">5G</span><span class="di-eq"><span></span><span></span><span></span></span>
+      </div>
+    </button>
+    <div class="status-side" id="statusRight">
+      <div class="ios-icons">
+        <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="7" width="2.6" height="4" rx="1"/><rect x="4" y="5" width="2.6" height="6" rx="1"/><rect x="8" y="2.5" width="2.6" height="8.5" rx="1"/><rect x="12" y="0" width="2.6" height="11" rx="1"/></svg>
+        <svg width="14" height="11" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0"/><path d="M4.2 7a5.6 5.6 0 0 1 7.6 0"/><circle cx="8" cy="10" r="1" fill="currentColor" stroke="none"/></svg>
+        <svg width="24" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.8" y="1" width="20.5" height="10" rx="3" stroke="currentColor" stroke-width="1.2" opacity=".45"/><rect id="iosBatFill" x="2.4" y="2.6" width="16.5" height="6.8" rx="1.6" fill="currentColor"/><path d="M22.5 4.2v3.6a1.5 1.5 0 0 0 0-3.6z" fill="currentColor" opacity=".45"/></svg>
+      </div>
+    </div>
+  </div>
+  <div class="home">
+    <div class="clock"><b id="ck"></b><span id="dt"></span></div>
+    <div class="pages-viewport" id="pagesViewport"><div class="pages-track" id="pagesTrack"></div></div>
+    <input type="file" id="widgetFileInp" accept="image/*" style="display:none">
+  </div>
+  <div class="page-dots" id="pageDots"></div>
+  <div class="dock-wrap">
+    <div class="dock" id="dock"></div>
+  </div>
+  <div class="bar"></div>
+</div>
+<div class="folder-modal" id="folderModal">
+  <input class="folder-title" id="folderTitle" type="text" maxlength="12" aria-label="文件夹名称">
+  <div class="folder-card" id="folderCard"></div>
+  <div class="folder-tip">拖出卡片外即可移出文件夹</div>
+</div>
+<div class="desk-drawer-bg" id="deskDrawerBg"></div>
+<div class="desk-drawer" id="deskDrawer">
+  <div class="dd-handle" id="ddHandle"></div>
+  <div class="dd-head"><b>桌面自定义</b><button type="button" class="set-chip" id="ddDoneBtn" style="padding:5px 14px;font-size:12px">完成</button></div>
+  <div class="dd-tabs" id="ddTabs"></div>
+  <div class="dd-body" id="ddBody"></div>
+</div>
+<div class="w-ctx-bg" id="wCtxBg"></div>
+<div class="w-ctx-menu" id="wCtxMenu"></div>
+<div class="wx-dialog-bg" id="wEditDlgBg" style="z-index:32"><div class="wx-dialog" id="wEditDlg" style="background:var(--bg);color:var(--ink);border:1px solid var(--hair)"></div></div>
+<div class="wg-picker" id="wgPicker">
+  <div class="wg-pk-top">
+    <button type="button" class="set-back" id="wgPkBack">‹</button>
+    <b>添加组件</b>
+    <span style="width:36px"></span>
+  </div>
+  <div class="wg-pk-tabs" id="wgPkTabs"></div>
+  <div class="wg-pk-scroll" id="wgPkScroll"></div>
+</div>
+<div class="sheet" id="sheet"><h2 id="stt"></h2><p>空白页面，可以开始搭建内容。</p><div id="extra"></div><div class="bar" id="bar"></div></div>
+<div id="wxGlobalMsgPopup" role="button" aria-label="新微信消息"><div class="wx-pop-av" id="wxPopAv"></div><div class="wx-pop-body"><div class="wx-pop-top"><span class="wx-pop-name" id="wxPopName">微信</span><span class="wx-pop-time" id="wxPopTime">微信 · 刚刚</span></div><div class="wx-pop-txt" id="wxPopTxt"></div></div><button type="button" class="wx-pop-close" id="wxPopClose" aria-label="关闭">×</button></div>
+<div class="boot" id="boot">
+  <svg viewBox="0 0 120 150" aria-hidden="true">
+    <rect class="line-frame" x="26" y="14" width="68" height="122" rx="16"/>
+    <path class="line-z" d="M44 58 H76 L44 92 H76"/>
+    <line class="line-bar" x1="46" y1="122" x2="74" y2="122"/>
+  </svg>
+  <div class="brand">zhili机</div>
+  <div class="subline"></div>
+</div>
+<script src="00-data-avatars.js"></script>
+<script src="01-core.js"></script>
+<script src="02-games.js"></script>
+<script src="03-theater-interact.js"></script>
+<script src="04-diary.js"></script>
+
+<script src="05-offline.js"></script>
+
+
+<script src="06-weather.js"></script>
+
+
+<script src="07-calendar.js"></script>
+
+
+<script src="08-memo.js"></script>
+
+
+<script src="09-island-sync.js"></script>
+
+
+<script src="10-douyin.js"></script>
+
+
+<script src="11-payauth.js"></script>
+
+
+<link rel="stylesheet" href="style-2-mem.css">
+<script src="12-memory.js"></script>
+
+
+
+<script src="13-imagegen.js"></script>
+
+<link rel="stylesheet" href="style-3-shp.css">
+<script src="14-data-shop.js"></script>
+<script src="15-shop.js"></script>
+
+
+<link rel="stylesheet" href="style-4-tk.css">
+<script src="16-takeout.js"></script>
+
+
+<link rel="stylesheet" href="style-5-bk.css">
+<script src="17-bank.js"></script>
+
+
+<link rel="stylesheet" href="style-6-cp.css">
+<script src="18-couple.js"></script>
+
+</body>
+</html>

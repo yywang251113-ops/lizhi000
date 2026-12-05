@@ -1,0 +1,58 @@
+#bankApp.bk-app{--bk-blur:22px;--bk-alpha:0.54;--bk-bg:radial-gradient(circle at 18% 12%,rgba(255,255,255,.14),transparent 42%),radial-gradient(circle at 85% 78%,rgba(160,165,180,.14),transparent 45%),linear-gradient(160deg,#18181d 0%,#0d0d10 100%);display:flex;flex-direction:column;height:100%;background:var(--bk-bg);background-size:cover;background-position:center;color:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-serif;position:relative;overflow:hidden}
+#bankApp .bk-top{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:rgba(20,20,25,.62);backdrop-filter:blur(var(--bk-blur)) saturate(140%);-webkit-backdrop-filter:blur(var(--bk-blur)) saturate(140%);border-bottom:1px solid rgba(255,255,255,.11);flex:none;position:relative;z-index:2}
+#bankApp .bk-top-l{display:flex;align-items:center;gap:10px}
+#bankApp .bk-back{width:32px;height:32px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:#f5f5f7;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#bankApp .bk-title{font-size:15px;font-weight:700;letter-spacing:-.2px;color:#fff}
+#bankApp .bk-pill{border:none;background:rgba(245,245,247,.94);color:#111;font-size:11.5px;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+#bankApp .bk-pill.ghost{background:rgba(255,255,255,.1);color:#f0f0f4;border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#bankApp .bk-pill.warn{background:rgba(120,38,38,.45);color:#fecaca;border:1px solid rgba(248,113,113,.3)}
+#bankApp .bk-tabs{display:grid;grid-template-columns:repeat(5,1fr);background:rgba(20,20,25,.52);backdrop-filter:blur(var(--bk-blur));-webkit-backdrop-filter:blur(var(--bk-blur));border-bottom:1px solid rgba(255,255,255,.1);flex:none;position:relative;z-index:2}
+#bankApp .bk-tab{border:none;background:transparent;padding:10px 2px;font-size:12px;color:rgba(255,255,255,.55);font-weight:500;cursor:pointer;position:relative}
+#bankApp .bk-tab.on{color:#fff;font-weight:700}
+#bankApp .bk-tab.on::after{content:'';position:absolute;bottom:0;left:24%;right:24%;height:2px;background:#fff;border-radius:2px}
+#bankApp .bk-scroll{flex:1;overflow-y:auto;padding:12px 14px 28px;-webkit-overflow-scrolling:touch;position:relative;z-index:1}
+#bankApp .bk-hero-card{background:linear-gradient(135deg,rgba(255,255,255,.15) 0%,rgba(34,34,42,var(--bk-alpha)) 55%,rgba(15,15,19,.72) 100%);backdrop-filter:blur(var(--bk-blur)) saturate(150%);-webkit-backdrop-filter:blur(var(--bk-blur)) saturate(150%);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 12px 32px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.22);position:relative;overflow:hidden;background-size:cover;background-position:center}
+#bankApp .bk-hero-card::after{content:'';position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.12),transparent 70%);pointer-events:none}
+#bankApp .bk-card{background:rgba(30,30,36,var(--bk-alpha));backdrop-filter:blur(var(--bk-blur)) saturate(135%);-webkit-backdrop-filter:blur(var(--bk-blur)) saturate(135%);border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:13px;margin-bottom:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+#bankApp .bk-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+#bankApp .bk-qact{background:rgba(34,34,40,var(--bk-alpha));backdrop-filter:blur(var(--bk-blur));-webkit-backdrop-filter:blur(var(--bk-blur));border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:11px 4px;text-align:center;cursor:pointer;color:#f0f0f5;font-size:11.5px;font-weight:600}
+#bankApp .bk-qact span{display:block;font-size:16px;margin-bottom:4px;color:#fff}
+#bankApp .bk-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+#bankApp .bk-kpi-l{font-size:10.5px;color:#92929e}
+#bankApp .bk-kpi-v{font-size:13.5px;font-weight:700;color:#fff;margin-top:2px}
+#bankApp .bk-bar-bg{height:6px;border-radius:999px;background:#2a2a32;overflow:hidden;margin:6px 0}
+#bankApp .bk-bar-fill{height:100%;background:linear-gradient(90deg,#9ca3af,#f5f5f7);border-radius:999px}
+#bankApp .bk-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#bankApp .bk-sub-row{padding:10px 0;border-top:1px solid #282830}
+#bankApp .bk-sub-row:first-child{border-top:none;padding-top:2px}
+#bankApp .bk-modal-bg{position:absolute;inset:0;background:rgba(0,0,0,.68);display:flex;align-items:flex-end;justify-content:center;z-index:70;padding:10px}
+#bankApp .bk-modal{width:100%;max-height:88%;overflow-y:auto;background:rgba(26,26,32,.84);backdrop-filter:blur(26px) saturate(150%);-webkit-backdrop-filter:blur(26px) saturate(150%);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:16px;color:#f5f5f7;box-shadow:0 18px 44px rgba(0,0,0,.65)}
+#bankApp .bk-field{margin-bottom:10px}
+#bankApp .bk-field label{display:block;font-size:11.5px;color:#9a9aa6;margin-bottom:4px;font-weight:600}
+#bankApp .bk-field input,#bankApp .bk-field select{width:100%;box-sizing:border-box;border:1px solid #34343e;border-radius:10px;padding:9px 11px;font-size:13px;font-family:inherit;background:#131317;color:#fff;outline:none}
+#bankApp .bk-field input:focus,#bankApp .bk-field select:focus{border-color:#d4d4d8}
+#bankApp.bk-light{color:#111}
+#bankApp.bk-light .bk-top{background:rgba(248,249,252,.72);border-bottom:1px solid rgba(0,0,0,.07)}
+#bankApp.bk-light .bk-back{border:1px solid rgba(0,0,0,.1);background:rgba(255,255,255,.78);color:#111}
+#bankApp.bk-light .bk-title{color:#111}
+#bankApp.bk-light .bk-pill{background:#111;color:#fff}
+#bankApp.bk-light .bk-pill.ghost{background:rgba(255,255,255,.78);color:#111;border:1px solid rgba(0,0,0,.09)}
+#bankApp.bk-light .bk-pill.warn{background:rgba(254,226,226,.85);color:#b91c1c;border:1px solid rgba(239,68,68,.25)}
+#bankApp.bk-light .bk-tabs{background:rgba(248,249,252,.66);border-bottom:1px solid rgba(0,0,0,.07)}
+#bankApp.bk-light .bk-tab{color:#7a7d86}
+#bankApp.bk-light .bk-tab.on{color:#111}
+#bankApp.bk-light .bk-tab.on::after{background:#111}
+#bankApp.bk-light .bk-hero-card{background:linear-gradient(135deg,rgba(255,255,255,.88) 0%,rgba(240,242,247,.76) 100%);border:1px solid rgba(255,255,255,.95);box-shadow:0 10px 28px rgba(0,0,0,.07),inset 0 1px 0 #fff;color:#111}
+#bankApp.bk-light .bk-hero-card *{color:inherit}
+#bankApp.bk-light .bk-card{background:rgba(255,255,255,var(--bk-alpha,.72));border:1px solid rgba(255,255,255,.9);box-shadow:0 4px 16px rgba(0,0,0,.04),inset 0 1px 0 #fff;color:#111}
+#bankApp.bk-light .bk-qact{background:rgba(255,255,255,var(--bk-alpha,.74));border:1px solid rgba(255,255,255,.92);color:#111;box-shadow:0 3px 12px rgba(0,0,0,.04)}
+#bankApp.bk-light .bk-qact span{color:#111}
+#bankApp.bk-light .bk-kpis{border-top:1px solid rgba(0,0,0,.07)}
+#bankApp.bk-light .bk-kpi-l{color:#787b84}
+#bankApp.bk-light .bk-kpi-v{color:#111}
+#bankApp.bk-light .bk-bar-bg{background:rgba(0,0,0,.08)}
+#bankApp.bk-light .bk-bar-fill{background:linear-gradient(90deg,#555,#111)}
+#bankApp.bk-light .bk-sub-row{border-top:1px solid rgba(0,0,0,.06)}
+#bankApp.bk-light .bk-modal{background:rgba(245,246,249,.88);border:1px solid #fff;color:#111;box-shadow:0 18px 44px rgba(0,0,0,.18)}
+#bankApp.bk-light .bk-field label{color:#666}
+#bankApp.bk-light .bk-field input,#bankApp.bk-light .bk-field select{background:rgba(255,255,255,.88);border:1px solid rgba(0,0,0,.1);color:#111}
